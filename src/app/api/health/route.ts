@@ -48,17 +48,22 @@ export const maxDuration = 60;
 
 export async function GET(req: NextRequest) {
   /*
-   * When CRON_SECRET is set the endpoint is closed to anyone without it. Vercel
-   * Cron sends it automatically as a bearer token. It is optional so the route
-   * still works before the secret is configured — the checks expose nothing
-   * sensitive, only counts — but setting it stops a stranger from running the
-   * job, and its write, at whatever rate they like.
+   * Closed hard to anyone without CRON_SECRET — matching /api/field-alerts,
+   * /api/diagnostics and /api/support/auto-reply. Since September/November this
+   * route runs service-role pruning, system checks, FAOSTAT sync, daily ledger
+   * bookkeeping and external news price scraping; leaving it open when the
+   * secret is unset would let any caller trigger service-role writes at will.
    */
   const secret = process.env.CRON_SECRET;
-  if (secret) {
-    if (!bearerMatches(req.headers.get("authorization"), secret)) {
-      return NextResponse.json({ error: "غير مصرّح" }, { status: 401 });
-    }
+  if (!secret) {
+    console.error("health: CRON_SECRET is not set, so the daily check is closed");
+    return NextResponse.json(
+      { ok: false, error: "الفحص مغلق — لم يُضبط CRON_SECRET." },
+      { status: 503 },
+    );
+  }
+  if (!bearerMatches(req.headers.get("authorization"), secret)) {
+    return NextResponse.json({ error: "غير مصرّح" }, { status: 401 });
   }
 
   try {
