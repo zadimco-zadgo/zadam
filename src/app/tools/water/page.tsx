@@ -1,3 +1,4 @@
+import Link from "next/link";
 import WaterCalculator from "@/components/WaterCalculator";
 import ShareWhatsApp from "@/components/ShareWhatsApp";
 import WeekForecast from "@/components/WeekForecast";
@@ -52,6 +53,21 @@ export default async function WaterToolPage() {
         locale={locale}
         className="my-3"
       />
+
+      <div className="my-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-leaf/30 bg-leaf/10 px-4 py-3 text-sm">
+        <p className="font-medium">
+          {t(
+            "عندك قراءة ملوحة أو حموضة لماء البئر وتريد معرفة مدى ملاءمته لمحصولك؟",
+            "Have a well salinity or pH reading and want to check if it suits your crop?",
+          )}
+        </p>
+        <Link
+          href="/tools/water-quality"
+          className="rounded-full bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground transition hover:opacity-90"
+        >
+          {t("افحص جودة مياه الري (FAO-29)", "Test irrigation water quality (FAO-29)")}
+        </Link>
+      </div>
 
       <figure className="my-6">
         <FilmPlayer

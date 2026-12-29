@@ -286,6 +286,21 @@ export default async function MarketPage() {
         )}
       </PageHeader>
 
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-leaf/30 bg-leaf/10 px-4 py-3 text-sm">
+        <p className="font-medium">
+          {t(
+            "تريد إرسال ملخص الأسعار والتنبيهات في رسالة واحدة لمجموعات واتساب أو الإذاعة المحلية؟",
+            "Want to share today's prices and alerts as one plain-text message on WhatsApp or local radio?",
+          )}
+        </p>
+        <Link
+          href="/market/bulletin"
+          className="rounded-full bg-primary px-4 py-1.5 text-xs font-bold text-primary-foreground transition hover:opacity-90"
+        >
+          {t("افتح النشرة اليومية", "Open daily bulletin")}
+        </Link>
+      </div>
+
       <div className="mb-6 rounded-2xl border border-accent/40 bg-accent/10 p-4 text-sm leading-relaxed">
         {t(
           "البورصتان لا تنشران نشرةً على الإنترنت؛ تصل أرقامهما في أخبار وكالة السودان للأنباء (سونا) والصحف، وأحياناً تغيب أسابيع. لذلك نكتب تاريخ كلّ رقم، ونعلّمه بالذهبيّ الداكن إذا مضى عليه أكثر من ثلاثة أيام. لا نقدّر رقماً لم نجده.",
